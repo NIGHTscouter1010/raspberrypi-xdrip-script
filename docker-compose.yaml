@@ -1,0 +1,62 @@
+version: '3.9'
+
+x-logging:
+  &default-logging
+  options:
+    max-size: '10m'
+    max-file: '5'
+  driver: json-file
+
+services:
+  nightscout:
+    container_name: nightscout
+    image: nightscout/cgm-remote-monitor:latest
+    environment:
+# -----------------------------------------------------------------------------------------------
+# Here are your Nightscout variables:
+# Respect the format VARIABLE: value (with a space after :)
+#
+# Mandatory information
+      TZ: go to https://nodatime.org/TimeZones and write here your time zone
+      API_SECRET: ${API_SECRET}
+      SHOW_PLUGINS: careportal dbsize cors ar2 override
+      DISPLAY_UNITS: mg/dl
+
+
+      AUTH_DEFAULT_ROLES: readable
+      NIGHT_MODE: off
+      THEME: colors
+      TIME_FORMAT: 12
+      SCALE_Y: linear
+      AR2_CONE_FACTOR: 0
+      SHOW_RAWBG: always
+      DBSIZE_MAX: DISK_SIZE
+      BASAL_RENDER: default
+      BOLUS_RENDER_FORMAT_SMALL: minimal
+      BOLUS_RENDER_OVER: 1
+
+      BG_LOW: 60
+      BG_TARGET_BOTTOM: 70
+      BG_TARGET_TOP: 180
+      BG_HIGH: 200
+      ALARM_TYPES: simple
+      ALARM_HIGH: on
+      ALARM_LOW: on
+      ALARM_URGENT_HIGH: on
+      ALARM_URGENT_LOW: on
+      ALARM_TIMEAGO_URGENT: on
+      ALARM_TIMEAGO_URGENT_MINS: 30
+      ALARM_TIMEAGO_WARN: on
+      ALARM_TIMEAGO_WARN_MINS: 15
+      #=================================================================
+      # do not change nothing of this if you dont know what youre doing
+      #=================================================================
+      INSECURE_USE_HTTP: 'true'
+      TRUST_PROXY: '1'
+      NIGHTSCOUT_HOSTNAME: '0.0.0.0'
+      MONGO_CONNECTION: ${MONGO_CONNECTION}
+    ports:
+      - "80:1337"
+    volumes:
+      - /nightscout/docker:/var/opt/ssl/:ro
+    restart: unless-stopped
