@@ -17,10 +17,11 @@ services:
 # Respect the format VARIABLE: value (with a space after :)
 #
 # Mandatory information
-      TZ: go to https://nodatime.org/TimeZones and write here your time zone
-      API_SECRET: ${API_SECRET}
-      SHOW_PLUGINS: careportal dbsize cors ar2 override
-      DISPLAY_UNITS: mg/dl
+#visit https://nodatime.org/TimeZones and write ↓ here your time zone
+             TZ: write time zone here
+             API_SECRET: ${API_SECRET}
+             SHOW_PLUGINS: careportal dbsize cors ar2 override
+             DISPLAY_UNITS: mg/dl
 
 
       AUTH_DEFAULT_ROLES: readable
