@@ -1,4 +1,4 @@
-# Raspberry Pi Nightscout xDrip+ Installer
+# Raspberry Pi Nightscout for xDrip+ Installer
 
 Hi, Nightscout community!
 
@@ -6,26 +6,28 @@ After experiencing several difficulties installing and configuring Nightscout on
 
 This repository provides a customized installation script designed to simplify the deployment of Nightscout on a Raspberry Pi.
 
-### Features
+### This project has ONLY been tested on a Raspberry Pi 4 B, because A models DONT WORK
 
 - Automated Docker installation.
 - Customized Docker Compose configuration.
 - Nightscout deployment on Raspberry Pi 4B.
 - MongoDB Atlas integration for external database storage.
 - Tailscale Funnel configuration for secure HTTPS access from the Internet.
-- Simplified Nightscout dashboard, with selected plugins hidden.
-- Compatibility with xDrip+ for glucose data uploads.
+- Fixed compatibility with xDrip+ for data uploads.
 
 ### Why this project?
 
-The goal is to reduce manual configuration, avoid common installation problems, and provide a repeatable installation procedure for Raspberry Pi users.
+My goal is to reduce manual configuration, avoid common installation problems, and provide a repeatable installation procedure for Raspberry Pi users.
 
 The project is based on a real Raspberry Pi 4B installation and aims to share the configuration and improvements that worked in practice.
 
-### Important
+## Important
 
-This project is community-driven and is not an official Nightscout installation method. Always protect your API secrets and database credentials, and keep backups of your configuration and data.
+This project is community-driven and is not an official Nightscout installation method. Keep backups of your configuration and data. See nightscout.github.io or navid200.github.io for all legal stuff. Everything you do will be YOUR responsabillity.
 
-Contributions, suggestions and feedback are welcome!
+Some times rebooting the Raspberry PI DESTROYS EVERYTHING. Just some Funnel commands provided by ChatGPT, recommended free account, resolve the issue.
 
-**Thanks for reading this** 
+Contributions, suggestions and feedback are welcome! If you have any type of problem, ask ChatGPT, it actually works, or open a issue.
+
+
+### Please support me, as this project IS ENTIERLY OPEN-SOURCE.
